@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background: linear-gradient(#1e1e2f, #3a3a5a);
+    color: white;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#result {
+    margin: 30px auto;
+    padding: 20px;
+    width: 250px;
+    height: 120px;
+    border-radius: 10px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.common { background: gray; }
+.rare { background: blue; }
+.super { background: purple; }
+.ultra { background: gold; color: black; }
+.legend { background: linear-gradient(45deg, red, gold); color: black; }
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: orange;
+    color: black;
+}
+
+button:hover {
+    background: yellow;
+}
+
+#history {
+    margin-top: 30px;
+    max-height: 200px;
+    overflow-y: auto;
+    text-align: left;
+    width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+
+<div id="result">ボタンを押してガチャ！</div>
+
+<button onclick="gacha()">ガチャを引く！</button>
+
+<div id="history"></div>
+
+<script>
+const items = [
+    { name: "スライム", rarity: 1, class: "common", rate: 50 },
+    { name: "ゴブリン", rarity: 2, class: "rare", rate: 30 },
+    { name: "ドラゴン", rarity: 3, class: "super", rate: 15 },
+    { name: "フェニックス", rarity: 4, class: "ultra", rate: 4 },
+    { name: "神龍", rarity: 5, class: "legend", rate: 1 }
+];
+
+function gacha() {
+    const rand = Math.random() * 100;
+    let sum = 0;
+    let resultItem;
+
+    for (let item of items) {
+        sum += item.rate;
+        if (rand < sum) {
+            resultItem = item;
+            break;
+        }
+    }
+
+    const resultDiv = document.getElementById("result");
+
+    // 演出（いったん白）
+    resultDiv.className = "";
+    resultDiv.textContent = "・・・";
+
+    setTimeout(() => {
+        resultDiv.className = resultItem.class;
+        resultDiv.innerHTML = `★${resultItem.rarity}<br>${resultItem.name}`;
+
+        addHistory(resultItem);
+    }, 500);
+}
+
+function addHistory(item) {
+    const history = document.getElementById("history");
+    const entry = document.createElement("div");
+    entry.textContent = `★${item.rarity} ${item.name}`;
+    history.prepend(entry);
+}
+</script>
+
+</body>
+</html>
+
